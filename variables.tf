@@ -11,6 +11,11 @@ Optional:
     - auto_replace_on_failure
     - license_type
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -22,6 +27,12 @@ EOT
     auto_replace_on_failure = optional(bool)
     license_type            = optional(string)
     tags                    = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -29,7 +40,7 @@ EOT
         can(regex("^[^_\\W][\\w-.]{0,78}[\\w]$", v.name))
       )
     ])
-    error_message = ""
+    error_message = "must match ^[^_\\W][\\w-.]{0,78}[\\w]$"
   }
   validation {
     condition = alltrue([
